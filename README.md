@@ -84,13 +84,39 @@ L'intégration reste installée et continue de fonctionner, et les mises à jour
 
 ## 🎴 Carte Lovelace
 
-La carte est fournie avec l'intégration. Une fois l'intégration installée, ajoutez-la à votre dashboard :
+La carte est fournie avec l'intégration. Une fois l'intégration installée, ajoutez-la à votre dashboard (**Ajouter une carte** → **Basket TV Game Card**). Toutes les options sont disponibles dans l'éditeur graphique. Le sélecteur de sensor liste tous les sensors de l'intégration Basket TV, **même s'ils ont été renommés**.
 
 ```yaml
 type: custom:basket-tv-game-card
 entity: sensor.basket_asvel
 footer_bg: "rgba(0,0,0,0.45)"
 footer_color: "#f77f00"
+```
+
+| Option | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `entity` | entity_id | — | Sensor Basket TV à afficher (obligatoire) |
+| `mode` | `full` / `mini` | `full` | `mini` affiche uniquement le match, le jour et la chaîne sur une ligne |
+| `mini_show_time` | `true` / `false` | `true` | Affiche l'heure en mode mini |
+| `scale` | `40` à `150` | `100` | Taille de la carte en %, pratique pour réduire sur smartphone |
+| `theme` | `dark` / `light` / `auto` | `dark` | `auto` suit le thème Home Assistant (clair/sombre dynamique) |
+| `background` | couleur CSS ou variable | selon le thème | Remplace le fond de la carte, ex. `#ffffff` ou `var(--card-background-color)` |
+| `channel_color` | couleur CSS ou variable | selon le thème | Couleur de la chaîne TV et du type de match (compétition) |
+| `footer_bg` | couleur CSS | selon le thème | Fond du bandeau de date |
+| `footer_color` | couleur CSS | selon le thème | Couleur du texte du bandeau de date |
+
+> [!NOTE]
+> L'éditeur graphique limite la taille à 120 % ; le YAML accepte jusqu'à 150 %.
+> Un clic sur la carte (complète ou mini) ouvre la fiche du match, si elle est disponible.
+
+Exemple : carte mini, réduite à 80 % et qui suit le thème de Home Assistant :
+
+```yaml
+type: custom:basket-tv-game-card
+entity: sensor.basket_asvel
+mode: mini
+scale: 80
+theme: auto
 ```
 
 Pour afficher tous vos matchs :
@@ -165,4 +191,5 @@ logger:
 | `chaines`                         | Liste de tous les diffuseurs du match                               |
 | `game`                            | Texte "Domicile - Extérieur"                                        |
 | `lien_match`                      | URL de la fiche du match sur tv-sports.fr                           |
+| `scraped_at`                      | Date/heure du dernier scraping (ex: 2026-10-04 17:02:15)            |
 
