@@ -111,6 +111,10 @@ footer_color: "#f77f00"
 
 Exemple : carte mini, réduite à 80 % et qui suit le thème de Home Assistant :
 
+<p align="center">
+  <img src="/doc/images/mini.jpg" alt="Exemple d'affichage" width="400"/>
+</p>
+
 ```yaml
 type: custom:basket-tv-game-card
 entity: sensor.basket_asvel
